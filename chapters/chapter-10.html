@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 10: Match Case | PyDoc.ML</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <div class="wrapper">
+        <main id="content">
+            <div class="container-fluid" style="max-width: 900px;">
+                <h1 class="display-4 fw-bold mt-4 mb-3">10. Match Case (Pattern Matching)</h1>
+                <p class="lead text-muted">A cleaner, more expressive alternative to nested if-else chains.</p>
+                <hr>
+
+                
+
+                <h2 id="syntax">10.1 Syntax and Structure</h2>
+                <p>Introduced in Python 3.10, the <code>match</code> statement allows you to match a variable against multiple patterns.</p>
+                <pre><code class="language-python">
+status_code = 404
+
+match status_code:
+    case 200:
+        print("Success")
+    case 400 | 404:
+        print("Client Error")
+    case _:
+        print("Unknown Status")
+                </code></pre>
+
+                <h2 id="guards" class="mt-5">10.2 Pattern Guards</h2>
+                <p>You can add "if" conditions (guards) to your cases for fine-grained control.</p>
+                <pre><code class="language-python">
+data = {"type": "image", "size": 10}
+
+match data:
+    case {"type": "image", "size": s} if s > 5:
+        print("Large image file")
+    case {"type": "image"}:
+        print("Small image file")
+                </code></pre>
+
+                <div class="doc-box tip">
+                    <h5><i class="bi bi-briefcase"></i> Best Practice</h5>
+                    <p>Use <code>match-case</code> when you have more than 3 <code>elif</code> conditions. It is significantly more readable and reduces the cognitive load during code reviews.</p>
+                </div>
+
+                <div class="d-flex justify-content-between mt-5 pt-3 border-top no-print">
+                    <a href="chapter-9.html" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Previous</a>
+                    <a href="chapter-11.html" class="btn btn-success">Next: While Loop <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/app.js"></script>
+</body>
+</html>

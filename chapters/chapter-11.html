@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 11: While Loop | PyDoc.ML</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <div class="wrapper">
+        <main id="content">
+            <div class="container-fluid" style="max-width: 900px;">
+                <h1 class="display-4 fw-bold mt-4 mb-3">11. The While Loop</h1>
+                <p class="lead text-muted">Iterative execution based on boolean conditions.</p>
+                <hr>
+
+                
+
+                <h2 id="syntax">11.1 Syntax</h2>
+                <pre><code class="language-python">
+count = 5
+while count > 0:
+    print(f"Counting down: {count}")
+    count -= 1 # Crucial: Update condition!
+                </code></pre>
+
+                <h2 id="control" class="mt-5">11.2 Break, Continue, Pass</h2>
+                <p>These commands allow you to manipulate the loop flow:</p>
+                <ul>
+                    <li><code>break</code>: Terminates the loop immediately.</li>
+                    <li><code>continue</code>: Skips the current iteration and jumps to the next.</li>
+                    <li><code>pass</code>: Does nothing (used as a placeholder).</li>
+                </ul>
+
+                <div class="doc-box warning">
+                    <h5><i class="bi bi-exclamation-octagon"></i> The Infinite Loop Trap</h5>
+                    <p>If you forget to update your loop variable (e.g., <code>count -= 1</code>), the condition will always remain true, leading to an infinite loop. This will freeze your Jupyter Notebook kernel or terminal!</p>
+                </div>
+
+                <div class="d-flex justify-content-between mt-5 pt-3 border-top">
+                    <a href="chapter-10.html" class="btn btn-outline-secondary">Previous</a>
+                    <a href="chapter-12.html" class="btn btn-success">Next: For Loop</a>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/app.js"></script>
+</body>
+</html>

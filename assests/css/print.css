@@ -1,0 +1,81 @@
+/* assets/css/print.css */
+@media print {
+    /* Hide all UI elements that shouldn't be in the PDF */
+    .no-print, 
+    #sidebar, 
+    .navbar, 
+    #reading-progress, 
+    .copy-btn, 
+    #theme-toggle {
+        display: none !important;
+    }
+
+    /* Reset layout for full width */
+    body {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        font-size: 12pt;
+        margin: 0;
+        padding: 0;
+    }
+
+    .wrapper {
+        display: block;
+    }
+
+    #content {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    #chapter-content {
+        max-width: 100% !important;
+    }
+
+    /* Typography adjustments for paper */
+    h1, h2, h3 {
+        page-break-after: avoid;
+        color: #000000 !important;
+    }
+
+    p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+    }
+
+    /* Code blocks formatting */
+    pre, code {
+        background-color: #f8f9fa !important;
+        color: #333333 !important;
+        border: 1px solid #dee2e6;
+        page-break-inside: avoid;
+        white-space: pre-wrap !important;
+        word-wrap: break-word !important;
+    }
+
+    /* Special doc boxes */
+    .doc-box {
+        page-break-inside: avoid;
+        border-left: 4px solid #000000 !important;
+        background-color: #f8f9fa !important;
+        color: #000000 !important;
+    }
+
+    /* Tables */
+    table {
+        border-collapse: collapse !important;
+        width: 100% !important;
+        page-break-inside: auto;
+    }
+    
+    tr {
+        page-break-inside: avoid;
+        page-break-after: auto;
+    }
+    
+    th, td {
+        border: 1px solid #000 !important;
+        padding: 8px;
+    }
+}

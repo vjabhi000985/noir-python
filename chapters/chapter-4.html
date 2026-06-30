@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 4: Virtual Environments | PyDoc.ML</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/print.css" media="print">
+</head>
+<body>
+    <div id="reading-progress"></div>
+
+    <nav class="navbar navbar-dark bg-dark sticky-top no-print">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand text-success fw-bold" href="../index.html">PyDoc.ML</a>
+            <div>
+                <button class="btn btn-sm btn-outline-light me-2" id="download-chapter-btn">
+                    <i class="bi bi-download"></i> PDF
+                </button>
+                <button class="btn btn-sm btn-link text-light" id="theme-toggle">
+                    <i class="bi bi-moon-stars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="wrapper">
+        <nav id="sidebar" class="p-3 no-print">
+            <div class="mb-3">
+                <input type="text" class="form-control bg-dark text-light border-secondary search-input" placeholder="Search docs..." id="doc-search">
+            </div>
+            <ul class="list-unstyled ps-0" id="sidebar-nav">
+                <li class="mb-1">
+                    <button class="btn btn-toggle align-items-center rounded collapsed text-muted fw-bold" data-bs-toggle="collapse" data-bs-target="#ch3-collapse" aria-expanded="false">
+                        Chapter 3: Verification
+                    </button>
+                    <div class="collapse" id="ch3-collapse">
+                        <ul class="btn-toggle-nav list-unstyled fw-normal pb-1 small ms-4">
+                            <li><a href="chapter-3.html" class="link-body-emphasis text-decoration-none rounded">Go to Chapter 3</a></li>
+                        </ul>
+                    </div>
+                </li>
+                
+                <li class="mb-1 mt-2">
+                    <button class="btn btn-toggle align-items-center rounded text-success fw-bold" data-bs-toggle="collapse" data-bs-target="#ch4-collapse" aria-expanded="true">
+                        Chapter 4: Environments
+                    </button>
+                    <div class="collapse show" id="ch4-collapse">
+                        <ul class="btn-toggle-nav list-unstyled fw-normal pb-1 small ms-4 search-items">
+                            <li><a href="#what-and-why" class="link-body-emphasis text-decoration-none rounded">What & Why</a></li>
+                            <li><a href="#venv-setup" class="link-body-emphasis text-decoration-none rounded">Creating & Activating</a></li>
+                            <li><a href="#requirements" class="link-body-emphasis text-decoration-none rounded">requirements.txt</a></li>
+                            <li><a href="#best-practices" class="link-body-emphasis text-decoration-none rounded">Best Practices</a></li>
+                        </ul>
+                    </div>
+                </li>
+                
+                <li class="mb-1 mt-3 text-muted small text-uppercase fw-bold">Up Next</li>
+                <li class="mb-1">
+                    <a href="chapter-5.html" class="text-decoration-none text-body">Chapter 5: Input & Output</a>
+                </li>
+            </ul>
+        </nav>
+
+        <main id="content">
+            <div class="container-fluid" style="max-width: 900px;" id="chapter-content">
+                
+                <nav aria-label="breadcrumb" class="mt-3 no-print">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="../index.html">Home</a></li>
+                        <li class="breadcrumb-item"><a href="#">Chapters</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Virtual Environments</li>
+                    </ol>
+                </nav>
+
+                <h1 class="display-4 fw-bold mt-4 mb-3">4. Virtual Environments</h1>
+                <p class="lead text-muted">Isolating your project dependencies to maintain clean, professional, and reproducible Machine Learning workflows.</p>
+                <hr>
+
+                <h2 id="what-and-why">4.1 What and Why?</h2>
+                <p>By default, when you use <code>pip install numpy</code>, Python installs that package <strong>globally</strong> on your computer. This creates a massive problem if Project A requires <code>numpy==1.21</code> and Project B requires <code>numpy==1.26</code>.</p>
+                
+                <div class="doc-box tip">
+                    <h5><i class="bi bi-shield-check"></i> Definition Box: Virtual Environment</h5>
+                    <p>A Virtual Environment is an isolated folder containing a self-contained Python installation. Packages installed here do not affect the global system or other projects. It guarantees project reproducibility.</p>
+                </div>
+
+                <div class="doc-box warning">
+                    <h5><i class="bi bi-exclamation-triangle"></i> The "Dependency Hell" Warning</h5>
+                    <p>Never install heavy Machine Learning libraries like TensorFlow, PyTorch, or ChromaDB globally. They have strict, overlapping dependency requirements that will eventually conflict and break your system Python.</p>
+                </div>
+
+                <h2 id="venv-setup" class="mt-5">4.2 Creating and Activating (venv)</h2>
+                <p>Python 3 comes with the <code>venv</code> module built-in. Here is the standard workflow to initialize a new project.</p>
+
+                <h4 class="mt-4">Step 1: Create the Environment</h4>
+                <p>Navigate to your project folder in the terminal and run:</p>
+                <pre><code class="language-bash">
+# Syntax: python -m venv <environment_name>
+python -m venv venv
+                </code></pre>
+                <p class="text-muted small"><em>Note: It is an industry standard to name the folder <code>venv</code> or <code>.venv</code>.</em></p>
+
+                <h4 class="mt-4">Step 2: Activate the Environment</h4>
+                <p>You must activate the environment before installing packages. The command differs based on your operating system.</p>
+
+                <table class="table table-bordered mt-3">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Operating System</th>
+                            <th>Activation Command</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Windows (CMD)</strong></td>
+                            <td><code>venv\Scripts\activate.bat</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Windows (PowerShell)</strong></td>
+                            <td><code>venv\Scripts\Activate.ps1</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>macOS & Linux</strong></td>
+                            <td><code>source venv/bin/activate</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="bg-dark text-success p-3 rounded mb-4 font-monospace small">
+                    <strong>Visual Queue:</strong><br>
+                    When activated, your terminal prompt will change to include the environment name:<br>
+                    <code>(venv) C:\Users\Dev\MyProject></code>
+                </div>
+
+                <h4 class="mt-4">Step 3: Deactivate</h4>
+                <p>To exit the isolated environment, simply type:</p>
+                <pre><code class="language-bash">deactivate</code></pre>
+
+                <h2 id="requirements" class="mt-5">4.3 Managing Dependencies (`requirements.txt`)</h2>
+                <p>When sharing code, you <strong>never upload the venv folder</strong>. It is too large and specific to your OS. Instead, you share a list of the packages your project needs.</p>
+
+                <h4 class="mt-3">Generating the List (Freeze)</h4>
+                <p>Once your project is working perfectly, run this to export the exact package versions:</p>
+                <pre><code class="language-bash">
+pip freeze > requirements.txt
+                </code></pre>
+
+                <h4 class="mt-3">Installing from the List</h4>
+                <p>When a team member pulls your code, they create their own empty environment and run:</p>
+                <pre><code class="language-bash">
+pip install -r requirements.txt
+                </code></pre>
+
+                <h2 id="best-practices" class="mt-5">4.4 Industry Best Practices</h2>
+                
+                <ul class="list-group list-group-flush mb-4">
+                    <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i> <strong>One Environment per Project:</strong> Never share environments across different repositories.</li>
+                    <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i> <strong>Update .gitignore:</strong> Always add <code>venv/</code> to your <code>.gitignore</code> file so you don't commit thousands of library files to GitHub.</li>
+                    <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i> <strong>Keep requirements.txt updated:</strong> Re-run <code>pip freeze</code> whenever you install a new major dependency.</li>
+                </ul>
+
+                <hr class="my-5">
+
+                <h3><i class="bi bi-journal-check text-success"></i> Chapter 4 Assessment</h3>
+                
+                <div class="accordion mt-4 no-print" id="quizAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#scenario">
+                                5 Scenario-Based Interview Questions
+                            </button>
+                        </h2>
+                        <div id="scenario" class="accordion-collapse collapse" data-bs-parent="#quizAccordion">
+                            <div class="accordion-body">
+                                <ul>
+                                    <li class="mb-3"><strong>Scenario 1:</strong> You clone a GitHub repository that contains a <code>requirements.txt</code> file but no <code>venv</code> folder. What are the exact steps you take to run this project locally?</li>
+                                    <li class="mb-3"><strong>Scenario 2:</strong> You get a <code>PermissionError</code> when trying to run the activation script in Windows PowerShell. How do you resolve the Execution Policy restriction?</li>
+                                    <li><strong>Scenario 3:</strong> Why is `pip freeze` preferred over manually typing package names into a text file for a production deployment?</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#project">
+                                Mini Project: Project Initialization Script
+                            </button>
+                        </h2>
+                        <div id="project" class="accordion-collapse collapse" data-bs-parent="#quizAccordion">
+                            <div class="accordion-body">
+                                <p><strong>Challenge:</strong> Write a simple Bash (.sh) or Batch (.bat) script that automatically creates a virtual environment, activates it, and creates an empty <code>requirements.txt</code> file in a new folder.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between mt-5 pt-3 border-top no-print">
+                    <a href="chapter-3.html" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Previous: Verification</a>
+                    <a href="chapter-5.html" class="btn btn-success">Next: Input & Output <i class="bi bi-arrow-right"></i></a>
+                </div>
+                
+                <footer class="text-center text-muted mt-5 mb-3 small" id="pdf-footer">
+                    Generated by PyDoc.ML • Documenting the AI Future
+                </footer>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="../assets/js/app.js"></script>
+    <script src="../assets/js/pdf.js"></script>
+    <script src="../assets/js/search.js"></script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 2: Installing Python | PyDoc.ML</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <div id="reading-progress"></div>
+
+    <nav class="navbar navbar-dark bg-dark sticky-top no-print">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand text-success fw-bold" href="../index.html">PyDoc.ML</a>
+            <div>
+                <button class="btn btn-sm btn-outline-light me-2" id="download-chapter-btn">
+                    <i class="bi bi-download"></i> PDF
+                </button>
+                <button class="btn btn-sm btn-link text-light" id="theme-toggle">
+                    <i class="bi bi-moon-stars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="wrapper">
+        <nav id="sidebar" class="p-3 no-print">
+            <div class="mb-3">
+                <input type="text" class="form-control bg-dark text-light border-secondary search-input" placeholder="Search docs..." id="doc-search">
+            </div>
+            <ul class="list-unstyled ps-0" id="sidebar-nav">
+                <li class="mb-1">
+                    <button class="btn btn-toggle align-items-center rounded collapsed text-muted fw-bold" data-bs-toggle="collapse" data-bs-target="#ch1-collapse" aria-expanded="false">
+                        Chapter 1: Introduction
+                    </button>
+                    <div class="collapse" id="ch1-collapse">
+                        <ul class="btn-toggle-nav list-unstyled fw-normal pb-1 small ms-4">
+                            <li><a href="chapter-1.html" class="link-body-emphasis text-decoration-none rounded">Go to Chapter 1</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="mb-1 mt-2">
+                    <button class="btn btn-toggle align-items-center rounded text-success fw-bold" data-bs-toggle="collapse" data-bs-target="#ch2-collapse" aria-expanded="true">
+                        Chapter 2: Installation
+                    </button>
+                    <div class="collapse show" id="ch2-collapse">
+                        <ul class="btn-toggle-nav list-unstyled fw-normal pb-1 small ms-4 search-items">
+                            <li><a href="#windows" class="link-body-emphasis text-decoration-none rounded">Windows Setup</a></li>
+                            <li><a href="#mac-linux" class="link-body-emphasis text-decoration-none rounded">macOS & Linux</a></li>
+                            <li><a href="#path-var" class="link-body-emphasis text-decoration-none rounded">PATH Variables</a></li>
+                            <li><a href="#ide" class="link-body-emphasis text-decoration-none rounded">VS Code & Jupyter</a></li>
+                            <li><a href="#verify" class="link-body-emphasis text-decoration-none rounded">Verifying Install</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="mb-1 mt-3 text-muted small text-uppercase fw-bold">Up Next</li>
+                <li class="mb-1">
+                    <a href="chapter-3.html" class="text-decoration-none text-body">Chapter 3: Checking Install</a>
+                </li>
+            </ul>
+        </nav>
+
+        <main id="content">
+            <div class="container-fluid" style="max-width: 900px;" id="chapter-content">
+                
+                <nav aria-label="breadcrumb" class="mt-3 no-print">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="../index.html">Home</a></li>
+                        <li class="breadcrumb-item"><a href="#">Chapters</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Installation</li>
+                    </ol>
+                </nav>
+
+                <h1 class="display-4 fw-bold mt-4 mb-3">2. Installing Python & Environments</h1>
+                <p class="lead text-muted">Setting up your local machine for professional Data Science and Machine Learning development.</p>
+                <hr>
+
+                <div class="doc-box tip mb-5">
+                    <h5><i class="bi bi-check2-square"></i> Prerequisites</h5>
+                    <ul>
+                        <li>A computer with internet access (Windows 10/11, macOS 10.15+, or Ubuntu 20.04+).</li>
+                        <li>Basic understanding of opening the command prompt or terminal.</li>
+                    </ul>
+                </div>
+
+                <h2 id="windows">2.1 Installing on Windows</h2>
+                <p>Downloading and installing Python on Windows is straightforward, but missing one critical checkbox can break your setup.</p>
+                <ol>
+                    <li>Go to the official <a href="https://www.python.org/downloads/" target="_blank">Python Downloads page</a>.</li>
+                    <li>Download the latest stable release (e.g., Python 3.11 or 3.12).</li>
+                    <li>Run the installer executable (<code>.exe</code>).</li>
+                </ol>
+
+                <div class="doc-box warning">
+                    <h5><i class="bi bi-exclamation-triangle"></i> CRITICAL WARNING: The PATH Variable</h5>
+                    <p>At the very bottom of the first installation screen, you <strong>MUST</strong> check the box that says: <br>
+                    <strong>"Add Python 3.x to PATH"</strong>.<br>
+                    If you forget this, your computer will not recognize the <code>python</code> command in the terminal.</p>
+                </div>
+
+                <h2 id="mac-linux" class="mt-5">2.2 Installing on macOS & Linux</h2>
+                
+                <ul class="nav nav-tabs mt-3" id="osTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active text-success fw-bold" data-bs-toggle="tab" data-bs-target="#mac" type="button">macOS</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link text-success fw-bold" data-bs-toggle="tab" data-bs-target="#linux" type="button">Linux (Ubuntu)</button>
+                    </li>
+                </ul>
+                <div class="tab-content border border-top-0 p-4 rounded-bottom mb-4 bg-card">
+                    <div class="tab-pane fade show active" id="mac">
+                        <p>macOS comes with a pre-installed (but usually outdated) version of Python. We recommend using Homebrew.</p>
+                        <pre><code class="language-bash">
+# Install Homebrew (if not already installed)
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+# Install Python 3
+brew install python
+                        </code></pre>
+                    </div>
+                    <div class="tab-pane fade" id="linux">
+                        <p>Most Linux distributions come with Python pre-installed. To update or install standard build tools:</p>
+                        <pre><code class="language-bash">
+# Update package lists
+sudo apt update
+
+# Install Python 3 and pip
+sudo apt install python3 python3-pip python3-venv
+                        </code></pre>
+                    </div>
+                </div>
+
+                <h2 id="ide" class="mt-5">2.3 Setting Up Your IDE</h2>
+                <p>An IDE (Integrated Development Environment) is where you will write your code. For Machine Learning and Data Science, we use two primary tools:</p>
+
+                <div class="row g-4 mt-2">
+                    <div class="col-md-6">
+                        <div class="card h-100 shadow-sm border-0">
+                            <div class="card-body">
+                                <h5 class="card-title text-success"><i class="bi bi-file-code"></i> VS Code</h5>
+                                <p class="card-text text-muted small">Best for building full applications, APIs, and production-level Python scripts.</p>
+                                <ul>
+                                    <li>Download from <code>code.visualstudio.com</code></li>
+                                    <li>Install the <strong>"Python"</strong> extension by Microsoft.</li>
+                                    <li>Install the <strong>"Pylance"</strong> extension for strict type checking.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card h-100 shadow-sm border-0">
+                            <div class="card-body">
+                                <h5 class="card-title text-success"><i class="bi bi-journal-code"></i> Jupyter Notebook</h5>
+                                <p class="card-text text-muted small">Best for Data Science, data exploration, and training ML models block-by-block.</p>
+                                <p class="small">Install via terminal:</p>
+                                <pre><code class="language-bash">pip install notebook</code></pre>
+                                <p class="small">Run via terminal:</p>
+                                <pre><code class="language-bash">jupyter notebook</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 id="verify" class="mt-5">2.4 Verifying the Installation</h2>
+                <p>Open your Command Prompt (Windows) or Terminal (macOS/Linux) and type:</p>
+
+                <pre><code class="language-bash">
+# Check Python version
+python --version
+# Expected Output: Python 3.12.x
+
+# Check Pip (Python Package Installer) version
+pip --version
+# Expected Output: pip 24.x from ...
+                </code></pre>
+
+                <div class="doc-box tip">
+                    <h5><i class="bi bi-briefcase"></i> Interview Tip</h5>
+                    <p>If the terminal returns <code>'python' is not recognized as an internal or external command</code>, it means your <strong>PATH Variable</strong> was not configured properly during installation. This is a common debugging question for junior developer roles.</p>
+                </div>
+
+                <hr class="my-5">
+
+                <div class="d-flex justify-content-between mt-5 pt-3 border-top no-print">
+                    <a href="chapter-1.html" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Previous: Introduction</a>
+                    <a href="chapter-3.html" class="btn btn-success">Next: Checking Install Deep Dive <i class="bi bi-arrow-right"></i></a>
+                </div>
+                
+                <footer class="text-center text-muted mt-5 mb-3 small" id="pdf-footer">
+                    Generated by PyDoc.ML • Documenting the AI Future
+                </footer>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="../assets/js/app.js"></script>
+    <script src="../assets/js/pdf.js"></script>
+    <script src="../assets/js/search.js"></script>
+</body>
+</html>

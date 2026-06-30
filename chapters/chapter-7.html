@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 7: Operators | PyDoc.ML</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/print.css" media="print">
+</head>
+<body>
+    <div id="reading-progress"></div>
+
+    <nav class="navbar navbar-dark bg-dark sticky-top no-print">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand text-success fw-bold" href="../index.html">PyDoc.ML</a>
+            <div>
+                <button class="btn btn-sm btn-outline-light me-2" id="download-chapter-btn">
+                    <i class="bi bi-download"></i> PDF
+                </button>
+                <button class="btn btn-sm btn-link text-light" id="theme-toggle">
+                    <i class="bi bi-moon-stars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="wrapper">
+        <nav id="sidebar" class="p-3 no-print">
+            <div class="mb-3">
+                <input type="text" class="form-control bg-dark text-light border-secondary search-input" placeholder="Search docs..." id="doc-search">
+            </div>
+            <ul class="list-unstyled ps-0" id="sidebar-nav">
+                <li class="mb-1">
+                    <button class="btn btn-toggle align-items-center rounded collapsed text-muted fw-bold" data-bs-toggle="collapse" data-bs-target="#ch6-collapse" aria-expanded="false">
+                        Chapter 6: Data Types
+                    </button>
+                    <div class="collapse" id="ch6-collapse">
+                        <ul class="btn-toggle-nav list-unstyled fw-normal pb-1 small ms-4">
+                            <li><a href="chapter-6.html" class="link-body-emphasis text-decoration-none rounded">Go to Chapter 6</a></li>
+                        </ul>
+                    </div>
+                </li>
+                
+                <li class="mb-1 mt-2">
+                    <button class="btn btn-toggle align-items-center rounded text-success fw-bold" data-bs-toggle="collapse" data-bs-target="#ch7-collapse" aria-expanded="true">
+                        Chapter 7: Operators
+                    </button>
+                    <div class="collapse show" id="ch7-collapse">
+                        <ul class="btn-toggle-nav list-unstyled fw-normal pb-1 small ms-4 search-items">
+                            <li><a href="#arithmetic" class="link-body-emphasis text-decoration-none rounded">Arithmetic & Assignment</a></li>
+                            <li><a href="#logical" class="link-body-emphasis text-decoration-none rounded">Comparison & Logical</a></li>
+                            <li><a href="#identity" class="link-body-emphasis text-decoration-none rounded">Identity (is vs ==)</a></li>
+                            <li><a href="#membership" class="link-body-emphasis text-decoration-none rounded">Membership (in)</a></li>
+                        </ul>
+                    </div>
+                </li>
+                
+                <li class="mb-1 mt-3 text-muted small text-uppercase fw-bold">Up Next</li>
+                <li class="mb-1">
+                    <a href="chapter-8.html" class="text-decoration-none text-body">Chapter 8: Walrus Operator</a>
+                </li>
+            </ul>
+        </nav>
+
+        <main id="content">
+            <div class="container-fluid" style="max-width: 900px;" id="chapter-content">
+                
+                <nav aria-label="breadcrumb" class="mt-3 no-print">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="../index.html">Home</a></li>
+                        <li class="breadcrumb-item"><a href="#">Chapters</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Operators</li>
+                    </ol>
+                </nav>
+
+                <h1 class="display-4 fw-bold mt-4 mb-3">7. Operators in Python</h1>
+                <p class="lead text-muted">The symbols that perform operations on variables and values, forming the core of all mathematical and logical algorithms.</p>
+                <hr>
+
+                <h2 id="arithmetic">7.1 Arithmetic Operators</h2>
+                <p>Standard mathematical operations. Python is heavily favored in Data Science because it handles complex math natively.</p>
+
+                <div class="table-responsive mt-3">
+                    <table class="table table-bordered table-striped">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Operator</th>
+                                <th>Name</th>
+                                <th>Example (x=10, y=3)</th>
+                                <th>Result</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><code>+</code></td><td>Addition</td><td><code>x + y</code></td><td>13</td></tr>
+                            <tr><td><code>-</code></td><td>Subtraction</td><td><code>x - y</code></td><td>7</td></tr>
+                            <tr><td><code>*</code></td><td>Multiplication</td><td><code>x * y</code></td><td>30</td></tr>
+                            <tr><td><code>/</code></td><td>Division (Float)</td><td><code>x / y</code></td><td>3.333...</td></tr>
+                            <tr><td class="text-success fw-bold"><code>//</code></td><td class="text-success fw-bold">Floor Division</td><td><code>x // y</code></td><td>3 (Rounds down to nearest integer)</td></tr>
+                            <tr><td class="text-success fw-bold"><code>%</code></td><td class="text-success fw-bold">Modulus</td><td><code>x % y</code></td><td>1 (Returns the remainder)</td></tr>
+                            <tr><td><code>**</code></td><td>Exponentiation</td><td><code>x ** y</code></td><td>1000 (10 to the power of 3)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="doc-box tip">
+                    <h5><i class="bi bi-lightbulb"></i> Algorithm Tip: Modulus</h5>
+                    <p>The Modulus operator (<code>%</code>) is your best friend in competitive coding. Use <code>x % 2 == 0</code> to check if a number is even, or use it to keep arrays wrapping around (circular arrays).</p>
+                </div>
+
+                <h2 id="logical" class="mt-5">7.2 Logical & Comparison Operators</h2>
+                <p>These operators return boolean values (<code>True</code> or <code>False</code>) and are the foundation of conditional <code>if</code> statements.</p>
+
+                <pre><code class="language-python">
+# Comparison
+print(10 >= 5)  # True
+print(10 != 5)  # True (Not Equal)
+
+# Logical (and, or, not)
+age = 27
+has_degree = True
+
+# BOTH conditions must be True
+print(age > 20 and has_degree)  # True
+
+# ONE condition must be True
+print(age < 20 or has_degree)   # True
+
+# Reverses the boolean
+print(not has_degree)           # False
+                </code></pre>
+
+                <h2 id="identity" class="mt-5">7.3 Identity Operators: <code>is</code> vs <code>==</code></h2>
+                <p>This section connects directly to <strong>Chapter 6</strong>. Understanding this distinction separates beginners from intermediate engineers.</p>
+
+                <div class="row g-4 mt-2">
+                    <div class="col-md-6">
+                        <div class="card h-100 border-0 shadow-sm border-top border-primary border-4">
+                            <div class="card-body">
+                                <h5 class="fw-bold text-primary">Equality (<code>==</code>)</h5>
+                                <p>Checks if the <strong>VALUES</strong> are the same.</p>
+                                <code>a == b</code>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card h-100 border-0 shadow-sm border-top border-danger border-4">
+                            <div class="card-body">
+                                <h5 class="fw-bold text-danger">Identity (<code>is</code>)</h5>
+                                <p>Checks if they are the <strong>EXACT SAME OBJECT</strong> in memory (same <code>id()</code>).</p>
+                                <code>a is b</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <pre><code class="language-python">
+list1 = [1, 2, 3]
+list2 = [1, 2, 3]
+list3 = list1
+
+print(list1 == list2)  # True (Values are identical)
+print(list1 is list2)  # False (Different memory addresses)
+
+print(list1 is list3)  # True (list3 points to list1's memory address)
+                </code></pre>
+
+                <h2 id="membership" class="mt-5">7.4 Membership Operators (<code>in</code>)</h2>
+                <p>Used to test if a sequence (string, list, tuple, set, dictionary) contains a specific value. Under the hood, this performs a linear search `O(N)` on lists, but a fast hash lookup `O(1)` on sets.</p>
+
+                <pre><code class="language-python">
+tech_stack = ["Python", "Docker", "ChromaDB"]
+
+print("Python" in tech_stack)  # True
+print("Java" not in tech_stack) # True
+                </code></pre>
+
+                <hr class="my-5">
+
+                <div class="d-flex justify-content-between mt-5 pt-3 border-top no-print">
+                    <a href="chapter-6.html" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Previous: Data Types</a>
+                    <a href="chapter-8.html" class="btn btn-success">Next: Walrus Operator <i class="bi bi-arrow-right"></i></a>
+                </div>
+                
+                <footer class="text-center text-muted mt-5 mb-3 small" id="pdf-footer">
+                    Generated by PyDoc.ML • Documenting the AI Future
+                </footer>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="../assets/js/app.js"></script>
+    <script src="../assets/js/pdf.js"></script>
+    <script src="../assets/js/search.js"></script>
+</body>
+</html>

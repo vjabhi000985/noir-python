@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 3: Checking Installation | PyDoc.ML</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/print.css" media="print">
+</head>
+<body>
+    <div id="reading-progress"></div>
+
+    <nav class="navbar navbar-dark bg-dark sticky-top no-print">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand text-success fw-bold" href="../index.html">PyDoc.ML</a>
+            <div>
+                <button class="btn btn-sm btn-outline-light me-2" id="download-chapter-btn">
+                    <i class="bi bi-download"></i> PDF
+                </button>
+                <button class="btn btn-sm btn-link text-light" id="theme-toggle">
+                    <i class="bi bi-moon-stars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="wrapper">
+        <nav id="sidebar" class="p-3 no-print">
+            <div class="mb-3">
+                <input type="text" class="form-control bg-dark text-light border-secondary search-input" placeholder="Search docs..." id="doc-search">
+            </div>
+            <ul class="list-unstyled ps-0" id="sidebar-nav">
+                <li class="mb-1">
+                    <button class="btn btn-toggle align-items-center rounded collapsed text-muted fw-bold" data-bs-toggle="collapse" data-bs-target="#ch2-collapse" aria-expanded="false">
+                        Chapter 2: Installation
+                    </button>
+                    <div class="collapse" id="ch2-collapse">
+                        <ul class="btn-toggle-nav list-unstyled fw-normal pb-1 small ms-4">
+                            <li><a href="chapter-2.html" class="link-body-emphasis text-decoration-none rounded">Go to Chapter 2</a></li>
+                        </ul>
+                    </div>
+                </li>
+                
+                <li class="mb-1 mt-2">
+                    <button class="btn btn-toggle align-items-center rounded text-success fw-bold" data-bs-toggle="collapse" data-bs-target="#ch3-collapse" aria-expanded="true">
+                        Chapter 3: Verification
+                    </button>
+                    <div class="collapse show" id="ch3-collapse">
+                        <ul class="btn-toggle-nav list-unstyled fw-normal pb-1 small ms-4 search-items">
+                            <li><a href="#python-version" class="link-body-emphasis text-decoration-none rounded">Python Versioning</a></li>
+                            <li><a href="#pip-commands" class="link-body-emphasis text-decoration-none rounded">Managing PIP</a></li>
+                            <li><a href="#locating" class="link-body-emphasis text-decoration-none rounded">Locating Python</a></li>
+                            <li><a href="#repl" class="link-body-emphasis text-decoration-none rounded">The Python REPL</a></li>
+                        </ul>
+                    </div>
+                </li>
+                
+                <li class="mb-1 mt-3 text-muted small text-uppercase fw-bold">Up Next</li>
+                <li class="mb-1">
+                    <a href="chapter-4.html" class="text-decoration-none text-body">Chapter 4: Virtual Environments</a>
+                </li>
+            </ul>
+        </nav>
+
+        <main id="content">
+            <div class="container-fluid" style="max-width: 900px;" id="chapter-content">
+                
+                <nav aria-label="breadcrumb" class="mt-3 no-print">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="../index.html">Home</a></li>
+                        <li class="breadcrumb-item"><a href="#">Chapters</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Checking Installation</li>
+                    </ol>
+                </nav>
+
+                <h1 class="display-4 fw-bold mt-4 mb-3">3. Checking Python Installation</h1>
+                <p class="lead text-muted">Mastering the terminal commands to verify, locate, and manage your Python and PIP installations.</p>
+                <hr>
+
+                <div class="doc-box tip mb-5">
+                    <h5><i class="bi bi-lightbulb"></i> Why this matters</h5>
+                    <p>When conducting a massive 200+ student workshop or onboarding a new batch of interns, environment mismatches are the #1 cause of bugs. Standardizing how everyone checks their versions ensures the whole team is on the same page before writing a single line of code.</p>
+                </div>
+
+                <h2 id="python-version">3.1 Checking Python Version</h2>
+                <p>To confirm Python is installed and accessible globally via your PATH variable, open your terminal and run either of the following commands:</p>
+
+                <pre><code class="language-bash">
+# Standard version check
+python --version
+
+# Shorthand version check
+python -V
+                </code></pre>
+
+                <div class="bg-dark text-success p-3 rounded mb-4 font-monospace small">
+                    <strong>Expected Output:</strong><br>
+                    Python 3.12.2
+                </div>
+
+                <div class="doc-box warning">
+                    <h5><i class="bi bi-info-circle"></i> Windows Specific: The Py Launcher</h5>
+                    <p>On Windows, you can also use the Python Launcher (<code>py</code>). This is highly useful if you have multiple versions of Python installed side-by-side.</p>
+                    <pre><code class="language-bash">py --version</code></pre>
+                </div>
+
+                <h2 id="pip-commands" class="mt-5">3.2 Managing PIP (Package Installer)</h2>
+                <p><code>pip</code> is the official package manager. It is how you will install libraries like <code>numpy</code>, <code>pandas</code>, or database connectors.</p>
+
+                <table class="table table-bordered table-striped mt-3">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Command</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>pip --version</code></td>
+                            <td>Shows the current PIP version and the Python executable it is tied to.</td>
+                        </tr>
+                        <tr>
+                            <td><code>pip list</code></td>
+                            <td>Lists all installed Python packages in the current environment.</td>
+                        </tr>
+                        <tr>
+                            <td><code>pip show &lt;package&gt;</code></td>
+                            <td>Shows detailed information (author, version, dependencies) about a specific package.</td>
+                        </tr>
+                        <tr>
+                            <td><code>pip freeze</code></td>
+                            <td>Outputs installed packages in requirements format (crucial for deploying models).</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="border rounded p-1 mb-4 shadow-sm bg-light text-center">
+                    <div class="bg-secondary text-white p-5 rounded">
+                        <i class="bi bi-image display-4"></i>
+                        <p class="mt-2">[Screenshot Placeholder: Terminal showing `pip list` output]</p>
+                    </div>
+                </div>
+
+                <h2 id="locating" class="mt-5">3.3 Locating the Executable</h2>
+                <p>Sometimes you need to know exactly <em>where</em> Python is installed on your hard drive, especially when configuring an IDE like VS Code.</p>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body">
+                                <h6 class="fw-bold">Windows (Command Prompt)</h6>
+                                <pre><code class="language-bash">where python
+where pip</code></pre>
+                                <p class="small text-muted">Returns the exact C:\ path to the executables.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body">
+                                <h6 class="fw-bold">macOS / Linux (Terminal)</h6>
+                                <pre><code class="language-bash">which python3
+which pip3</code></pre>
+                                <p class="small text-muted">Returns the path, usually /usr/bin/ or /usr/local/bin/.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 id="repl" class="mt-5">3.4 The Interactive Shell (REPL)</h2>
+                <p>Python comes with a built-in interactive shell known as the REPL (Read-Eval-Print Loop). It is perfect for testing short snippets of code quickly.</p>
+                <p>To enter the REPL, simply type <code>python</code> (or <code>py</code> / <code>python3</code>) and press Enter.</p>
+
+                <pre><code class="language-python">
+# Terminal Input
+$ python
+
+# REPL Environment
+>>> print("Hello, Data Science!")
+Hello, Data Science!
+>>> help() # Enters the interactive help utility
+>>> exit() # Exits the REPL and returns to standard terminal
+                </code></pre>
+
+                <hr class="my-5">
+                <h3><i class="bi bi-journal-check text-success"></i> Chapter 3 Assessment</h3>
+                
+                <div class="accordion mt-4 no-print" id="quizAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#debug">
+                                5 Debugging Questions
+                            </button>
+                        </h2>
+                        <div id="debug" class="accordion-collapse collapse" data-bs-parent="#quizAccordion">
+                            <div class="accordion-body">
+                                <p><strong>Scenario:</strong> You type <code>python</code> in your Windows command prompt and it opens the Microsoft Store instead of the REPL. Why?</p>
+                                <p class="text-muted small"><em>Answer: This occurs when Python is not successfully added to the system PATH. Windows aliases the command to the Store to prompt an installation. You must reinstall or modify the installation to check "Add to PATH".</em></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between mt-5 pt-3 border-top no-print">
+                    <a href="chapter-2.html" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Previous: Installation</a>
+                    <a href="chapter-4.html" class="btn btn-success">Next: Virtual Environments <i class="bi bi-arrow-right"></i></a>
+                </div>
+                
+                <footer class="text-center text-muted mt-5 mb-3 small" id="pdf-footer">
+                    Generated by PyDoc.ML • Documenting the AI Future
+                </footer>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="../assets/js/app.js"></script>
+    <script src="../assets/js/pdf.js"></script>
+    <script src="../assets/js/search.js"></script>
+</body>
+</html>
